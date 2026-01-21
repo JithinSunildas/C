@@ -1,0 +1,435 @@
+N?
+arrival time?
+time needed to execute?
+prio(used only for prio)?
+arrival time?
+time needed to execute?
+prio(used only for prio)?
+arrival time?
+time needed to execute?
+prio(used only for prio)?
+arrival time?
+time needed to execute?
+prio(used only for prio)?
+arrival time?
+time needed to execute?
+prio(used only for prio)?
+
+
+policy=0, preempt=0
+
+0:			 1 to READY
+			readyqueue::  1 
+0:---			 1 to RUNNING
+1:			 1 is RUNNING 
+1:			 1 to EXITED
+			readyqueue:: 
+1:---			 -1 to RUNNING
+2:			 0 to READY
+2:			 2 to READY
+			readyqueue::  0  2 
+2:---			 0 to RUNNING
+3:			 3 to READY
+3:			 0 is RUNNING 
+4:			 4 to READY
+4:			 0 is RUNNING 
+4:			 0 to EXITED
+			readyqueue::  2  3  4 
+4:---			 2 to RUNNING
+5:			 2 is RUNNING 
+6:			 2 is RUNNING 
+7:			 2 is RUNNING 
+7:			 2 to EXITED
+			readyqueue::  3  4 
+7:---			 3 to RUNNING
+8:			 3 is RUNNING 
+9:			 3 is RUNNING 
+10:			 3 is RUNNING 
+11:			 3 is RUNNING 
+12:			 3 is RUNNING 
+12:			 3 to EXITED
+			readyqueue::  4 
+12:---			 4 to RUNNING
+13:			 4 is RUNNING 
+14:			 4 is RUNNING 
+15:			 4 is RUNNING 
+16:			 4 is RUNNING 
+16:			 4 to EXITED
+0: AT:2  BT:2 CT:4 FRT:2 TAT:2 WT:0 RT:0
+1: AT:0  BT:1 CT:1 FRT:0 TAT:1 WT:0 RT:0
+2: AT:2  BT:3 CT:7 FRT:4 TAT:5 WT:2 RT:2
+3: AT:3  BT:5 CT:12 FRT:7 TAT:9 WT:4 RT:4
+4: AT:4  BT:4 CT:16 FRT:12 TAT:12 WT:8 RT:8
+Avg TAT: 2.800000  Avg RT: 2.800000   Avg WT: 5.800000
+
+
+
+      |   
+ P00  |          |ooooo|                                  
+      |   
+ P01  |    |oo|                                           
+      |   
+ P02  |          |.....|oooooooo|                         
+      |   
+ P03  |             |...........|oooooooooooooo|          
+      |   
+ P04  |                |.......................|oooooooooo
+      |   
+      |   
+      +---------------------------------------------------
+          
+          00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 
+
+
+
+policy=1, preempt=0
+
+0:			 1 to READY
+			readyqueue::  1 
+0:---			 1 to RUNNING
+1:			 1 is RUNNING 
+1:			 1 to EXITED
+			readyqueue:: 
+1:---			 -1 to RUNNING
+2:			 0 to READY
+2:			 2 to READY
+			readyqueue::  0  2 
+2:---			 0 to RUNNING
+3:			 3 to READY
+3:			 0 is RUNNING 
+4:			 4 to READY
+4:			 0 is RUNNING 
+4:			 0 to EXITED
+			readyqueue::  2  3  4 
+4:---			 2 to RUNNING
+5:			 2 is RUNNING 
+6:			 2 is RUNNING 
+7:			 2 is RUNNING 
+7:			 2 to EXITED
+			readyqueue::  3  4 
+7:---			 4 to RUNNING
+8:			 4 is RUNNING 
+9:			 4 is RUNNING 
+10:			 4 is RUNNING 
+11:			 4 is RUNNING 
+11:			 4 to EXITED
+			readyqueue::  3 
+11:---			 3 to RUNNING
+12:			 3 is RUNNING 
+13:			 3 is RUNNING 
+14:			 3 is RUNNING 
+15:			 3 is RUNNING 
+16:			 3 is RUNNING 
+16:			 3 to EXITED
+0: AT:2  BT:2 CT:4 FRT:2 TAT:2 WT:0 RT:0
+1: AT:0  BT:1 CT:1 FRT:0 TAT:1 WT:0 RT:0
+2: AT:2  BT:3 CT:7 FRT:4 TAT:5 WT:2 RT:2
+3: AT:3  BT:5 CT:16 FRT:11 TAT:13 WT:8 RT:8
+4: AT:4  BT:4 CT:11 FRT:7 TAT:7 WT:3 RT:3
+Avg TAT: 2.600000  Avg RT: 2.600000   Avg WT: 5.600000
+
+
+
+      |   
+ P00  |          |ooooo|                                  
+      |   
+ P01  |    |oo|                                           
+      |   
+ P02  |          |.....|oooooooo|                         
+      |   
+ P03  |             |.......................|ooooooooooooo
+      |   
+ P04  |                |........|ooooooooooo|             
+      |   
+      |   
+      +---------------------------------------------------
+          
+          00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 
+
+
+
+policy=2, preempt=0
+
+0:			 1 to READY
+			readyqueue::  1 
+			New prio: 1 : 0
+0:---			 1 to RUNNING
+1:			 1 is RUNNING 
+1:			 1 to EXITED
+			readyqueue:: 
+1:---			 -1 to RUNNING
+2:			 0 to READY
+2:			 2 to READY
+			readyqueue::  0  2 
+			New prio: 0 : 0
+2:---			 0 to RUNNING
+3:			 3 to READY
+3:			 0 is RUNNING 
+4:			 4 to READY
+4:			 0 is RUNNING 
+4:			 0 to EXITED
+			readyqueue::  2  3  4 
+			New prio: 2 : 0
+4:---			 2 to RUNNING
+5:			 2 is RUNNING 
+6:			 2 is RUNNING 
+7:			 2 is RUNNING 
+7:			 2 to EXITED
+			readyqueue::  3  4 
+			New prio: 3 : 0
+7:---			 3 to RUNNING
+8:			 3 is RUNNING 
+9:			 3 is RUNNING 
+10:			 3 is RUNNING 
+11:			 3 is RUNNING 
+12:			 3 is RUNNING 
+12:			 3 to EXITED
+			readyqueue::  4 
+			New prio: 4 : 0
+12:---			 4 to RUNNING
+13:			 4 is RUNNING 
+14:			 4 is RUNNING 
+15:			 4 is RUNNING 
+16:			 4 is RUNNING 
+16:			 4 to EXITED
+0: AT:2  BT:2 CT:4 FRT:2 TAT:2 WT:0 RT:0
+1: AT:0  BT:1 CT:1 FRT:0 TAT:1 WT:0 RT:0
+2: AT:2  BT:3 CT:7 FRT:4 TAT:5 WT:2 RT:2
+3: AT:3  BT:5 CT:12 FRT:7 TAT:9 WT:4 RT:4
+4: AT:4  BT:4 CT:16 FRT:12 TAT:12 WT:8 RT:8
+Avg TAT: 2.800000  Avg RT: 2.800000   Avg WT: 5.800000
+
+
+
+      |   
+ P00  |          |ooooo|                                  
+      |   
+ P01  |    |oo|                                           
+      |   
+ P02  |          |.....|oooooooo|                         
+      |   
+ P03  |             |...........|oooooooooooooo|          
+      |   
+ P04  |                |.......................|oooooooooo
+      |   
+      |   
+      +---------------------------------------------------
+          
+          00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 
+
+
+
+policy=0, preempt=1
+
+0:			 1 to READY
+			readyqueue::  1 
+0:---			 1 to RUNNING
+1:			 1 is RUNNING 
+1:			 1 to EXITED
+			readyqueue:: 
+1:---			 -1 to RUNNING
+2:			 0 to READY
+2:			 2 to READY
+			readyqueue::  0  2 
+2:---			 0 to RUNNING
+3:			 3 to READY
+3:			 0 is RUNNING 
+4:			 4 to READY
+4:			 0 is RUNNING 
+4:			 0 to EXITED
+			readyqueue::  2  3  4 
+4:---			 2 to RUNNING
+5:			 2 is RUNNING 
+6:			 2 is RUNNING 
+7:			 2 is RUNNING 
+7:			 2 to EXITED
+			readyqueue::  3  4 
+7:---			 3 to RUNNING
+8:			 3 is RUNNING 
+9:			 3 is RUNNING 
+10:			 3 is RUNNING 
+10:			 3 to READY as QUANTA_EXPIRED. Re-ENQ
+			readyqueue::  4  3 
+10:---			 4 to RUNNING
+11:			 4 is RUNNING 
+12:			 4 is RUNNING 
+13:			 4 is RUNNING 
+13:			 4 to READY as QUANTA_EXPIRED. Re-ENQ
+			readyqueue::  3  4 
+13:---			 3 to RUNNING
+14:			 3 is RUNNING 
+15:			 3 is RUNNING 
+15:			 3 to EXITED
+			readyqueue::  4 
+15:---			 4 to RUNNING
+16:			 4 is RUNNING 
+16:			 4 to EXITED
+0: AT:2  BT:2 CT:4 FRT:2 TAT:2 WT:0 RT:0
+1: AT:0  BT:1 CT:1 FRT:0 TAT:1 WT:0 RT:0
+2: AT:2  BT:3 CT:7 FRT:4 TAT:5 WT:2 RT:2
+3: AT:3  BT:5 CT:15 FRT:7 TAT:12 WT:7 RT:4
+4: AT:4  BT:4 CT:16 FRT:10 TAT:12 WT:8 RT:6
+Avg TAT: 3.400000  Avg RT: 2.400000   Avg WT: 6.400000
+
+
+
+      |   
+ P00  |          |ooooo|                                  
+      |   
+ P01  |    |oo|                                           
+      |   
+ P02  |          |.....|oooooooo|                         
+      |   
+ P03  |             |...........|oooooooo|........|ooooo| 
+      |   
+ P04  |                |.................|oooooooo|.....|o
+      |   
+      |   
+      +---------------------------------------------------
+          
+          00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 
+
+
+
+policy=1, preempt=1
+
+0:			 1 to READY
+			readyqueue::  1 
+0:---			 1 to RUNNING
+1:			 1 is RUNNING 
+1:			 1 to EXITED
+			readyqueue:: 
+1:---			 -1 to RUNNING
+2:			 0 to READY
+2:			 2 to READY
+			readyqueue::  0  2 
+2:---			 0 to RUNNING
+3:			 3 to READY
+3:			 0 is RUNNING 
+3:			 0 to READY as ANOTHER_ARRIVED
+			readyqueue::  0  2  3 
+3:---			 0 to RUNNING
+4:			 4 to READY
+4:			 0 is RUNNING 
+4:			 0 to EXITED
+			readyqueue::  2  3  4 
+4:---			 2 to RUNNING
+5:			 2 is RUNNING 
+6:			 2 is RUNNING 
+7:			 2 is RUNNING 
+7:			 2 to EXITED
+			readyqueue::  3  4 
+7:---			 4 to RUNNING
+8:			 4 is RUNNING 
+9:			 4 is RUNNING 
+10:			 4 is RUNNING 
+11:			 4 is RUNNING 
+11:			 4 to EXITED
+			readyqueue::  3 
+11:---			 3 to RUNNING
+12:			 3 is RUNNING 
+13:			 3 is RUNNING 
+14:			 3 is RUNNING 
+15:			 3 is RUNNING 
+16:			 3 is RUNNING 
+16:			 3 to EXITED
+0: AT:2  BT:2 CT:4 FRT:2 TAT:2 WT:0 RT:0
+1: AT:0  BT:1 CT:1 FRT:0 TAT:1 WT:0 RT:0
+2: AT:2  BT:3 CT:7 FRT:4 TAT:5 WT:2 RT:2
+3: AT:3  BT:5 CT:16 FRT:11 TAT:13 WT:8 RT:8
+4: AT:4  BT:4 CT:11 FRT:7 TAT:7 WT:3 RT:3
+Avg TAT: 2.600000  Avg RT: 2.600000   Avg WT: 5.600000
+
+
+
+      |   
+ P00  |          |oo|oo|                                  
+      |   
+ P01  |    |oo|                                           
+      |   
+ P02  |          |.....|oooooooo|                         
+      |   
+ P03  |             |.......................|ooooooooooooo
+      |   
+ P04  |                |........|ooooooooooo|             
+      |   
+      |   
+      +---------------------------------------------------
+          
+          00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 
+
+
+
+policy=2, preempt=1
+
+0:			 1 to READY
+			readyqueue::  1 
+			New prio: 1 : 0
+0:---			 1 to RUNNING
+1:			 1 is RUNNING 
+1:			 1 to EXITED
+			readyqueue:: 
+1:---			 -1 to RUNNING
+2:			 0 to READY
+2:			 2 to READY
+			readyqueue::  0  2 
+			New prio: 0 : 0
+2:---			 0 to RUNNING
+3:			 3 to READY
+3:			 0 is RUNNING 
+3:			 0 to READY as ANOTHER_ARRIVED
+			readyqueue::  0  2  3 
+			New prio: 0 : 0
+3:---			 0 to RUNNING
+4:			 4 to READY
+4:			 0 is RUNNING 
+4:			 0 to EXITED
+			readyqueue::  2  3  4 
+			New prio: 2 : 0
+4:---			 2 to RUNNING
+5:			 2 is RUNNING 
+6:			 2 is RUNNING 
+7:			 2 is RUNNING 
+7:			 2 to EXITED
+			readyqueue::  3  4 
+			New prio: 3 : 0
+7:---			 3 to RUNNING
+8:			 3 is RUNNING 
+9:			 3 is RUNNING 
+10:			 3 is RUNNING 
+11:			 3 is RUNNING 
+12:			 3 is RUNNING 
+12:			 3 to EXITED
+			readyqueue::  4 
+			New prio: 4 : 0
+12:---			 4 to RUNNING
+13:			 4 is RUNNING 
+14:			 4 is RUNNING 
+15:			 4 is RUNNING 
+16:			 4 is RUNNING 
+16:			 4 to EXITED
+0: AT:2  BT:2 CT:4 FRT:2 TAT:2 WT:0 RT:0
+1: AT:0  BT:1 CT:1 FRT:0 TAT:1 WT:0 RT:0
+2: AT:2  BT:3 CT:7 FRT:4 TAT:5 WT:2 RT:2
+3: AT:3  BT:5 CT:12 FRT:7 TAT:9 WT:4 RT:4
+4: AT:4  BT:4 CT:16 FRT:12 TAT:12 WT:8 RT:8
+Avg TAT: 2.800000  Avg RT: 2.800000   Avg WT: 5.800000
+
+
+
+      |   
+ P00  |          |oo|oo|                                  
+      |   
+ P01  |    |oo|                                           
+      |   
+ P02  |          |.....|oooooooo|                         
+      |   
+ P03  |             |...........|oooooooooooooo|          
+      |   
+ P04  |                |.......................|oooooooooo
+      |   
+      |   
+      +---------------------------------------------------
+          
+          00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 
+
