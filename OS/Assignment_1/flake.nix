@@ -1,15 +1,22 @@
 {
   description = "C++ Dev Environment";
 
-  inputs = { nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; };
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
 
-  outputs = { self, nixpkgs }:
+  outputs =
+    { self, nixpkgs }:
     let
       system = "x86_64-linux"; # Change this if you're on ARM
       pkgs = nixpkgs.legacyPackages.${system};
-    in {
+    in
+    {
       devShells.${system}.default = pkgs.mkShell {
-        nativeBuildInputs = with pkgs; [ clang-tools gcc ];
+        nativeBuildInputs = with pkgs; [
+          clang-tools
+          gcc
+        ];
 
         shellHook = ''
           echo "Entering C++ dev environment..."
